@@ -50,11 +50,11 @@ class BrandAdmin(admin.ModelAdmin):
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ['image_preview', 'name', 'slug', 'is_featured', 'order', 'item_count_label']
+    list_display = ['image_preview', 'name', 'subtitle', 'slug', 'is_featured', 'order', 'item_count_label']
     list_display_links = ['image_preview', 'name']
     prepopulated_fields = {'slug': ('name',)}
     list_editable = ['is_featured', 'order']
-    search_fields = ['name', 'slug', 'description']
+    search_fields = ['name', 'subtitle', 'slug', 'description']
 
     def image_preview(self, obj):
         url = obj.image_url

@@ -23,6 +23,7 @@ class Brand(models.Model):
 
 class Category(models.Model):
     name = models.CharField(max_length=200, help_text="Category name (e.g. Canned Products, Indian Premium Tea)")
+    subtitle = models.CharField(max_length=255, blank=True, null=True, help_text="Optional subtitle shown on the homepage category card")
     slug = models.SlugField(max_length=200, unique=True, help_text="URL-friendly slug (e.g. canned-products)")
     description = models.TextField(blank=True, help_text="Short description of this category")
     image = models.ImageField(upload_to='categories/', blank=True, null=True, help_text="Upload category display photo")

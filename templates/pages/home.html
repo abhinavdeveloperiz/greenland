@@ -190,7 +190,7 @@
             <span
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide bg-emerald-600 text-white shadow-sm shadow-emerald-700/25 group-hover:bg-emerald-700 group-hover:shadow-md group-hover:shadow-emerald-700/35 transition-all duration-300">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-pulse"></span>
-              {{ cat.itemCount }}
+              {{ cat.subtitle|default:cat.itemCount }}
             </span>
           </div>
 
@@ -230,6 +230,9 @@
                   <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
                 </span>
               </div>
+              {% if cat.subtitle %}
+              <p class="mt-1 text-sm font-medium text-stone-500">{{ cat.subtitle }}</p>
+              {% endif %}
 
 
             </div>
